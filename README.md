@@ -22,9 +22,8 @@ Of 25 tests, the smallest p-value was 0.069 against a Holm-Bonferroni threshold 
 
 ## Example Output
 The method outputs the P-values for each histograms as well as a graph of the actual histograms and their envelopes as shown below.
-* TODO change image.
-![Example output](Img/Turdus_merula_Eurasian_Blackbird-Road_Vehicles.png)
-Global p-value for Turdus merula_Eurasian Blackbird - Road_Vehicles: 0.0769
+![Example output](Img/example_result.png)
+Global p-value for Erithacus rubecula_European Robin - Car: 0.1628
 
 Deviations from the null envelope represent where the histogram is more extreme than would be expected given the null simulations. However, this is only valid for where the p-value for GET is significant, by default, the plots use p=0.05.
 

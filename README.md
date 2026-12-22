@@ -25,7 +25,9 @@ The method outputs the P-values for each histograms as well as a graph of the ac
 ![Example output](Img/example_result.png)
 Global p-value for Erithacus rubecula_European Robin - Car: 0.1628
 
-Deviations from the null envelope represent where the histogram is more extreme than would be expected given the null simulations. However, this is only valid for where the p-value for GET is significant, by default, the plots use p=0.05.
+The p-value of 0.1628 is not significant versus the Holm-Bonferroni threshold of 0.002273 for this test.
+
+Deviations from the null envelope represent where the histogram is more extreme than would be expected given the null simulations. Note that a p-threshold of 0.05 is used for the diagram, but because multiple tests were implemented, Holm-Bonferroni thresholds were used to test for significance.
 
 ## Limitations
 * We assume that the swapping simulations are interchangeable; however, it is possible that location, habitat, weather, day of the week, and other factors may impact vocalization and noise patterns, thereby conflicting with our assumption. The weighting of the histograms by the number of noise/bird events partially mitigates this, but it could be further mitigated by identifying such factors and only swapping between recordings with similar factors.

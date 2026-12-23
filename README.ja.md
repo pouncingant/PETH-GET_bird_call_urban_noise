@@ -9,9 +9,10 @@
 
 ## 方法: 
 
-*　データベースの録音ファイルはBirdNET 2.4とYAMNetというAIモデルにより処理され、それぞれ野鳥の鳴き声アノテーションと一般的なアノテーションが作成される。
-* Histograms are then generated for the number of bird calls for each time bin since a target noise event.
-* These histograms are weighted by the number of noise events and bird call events in an effort to normalize differences between sites so they are more comparable.
+* データベースの録音ファイルはBirdNET 2.4とYAMNetというAIモデルにより処理され、それぞれ野鳥の鳴き声アノテーションと一般的なアノテーションが作成される。
+* 次にそれぞれの対象人為的騒音事象から経過時間ごとの対象野鳥の鳴き声回数を表現するヒストグラムが生成される。
+* これらのヒストグラムを比較しやすくするために、それぞれの録音ファイルの対象騒音事象と対象鳴き声の総数で加重されることで録音地間の違いをある程度正常化される。
+* このヒストグラムが対象の事象の間に関係が実在することを表していることを検証するために、まずは関係が存在しない場合を知る必要がある。この場合をアノテーションが録音ファイルの間で交換される１０００帰無シミュレーションでモデルされる
 * To test whether the observed histogram shows a real relationship between the two events, it is first necessary to determine what would be expected if no relationship exists. This is modeled by 1000 null simulations, where audio files are swapped, thereby destroying any event-response relationships.
 * Finally, the histograms are tested using GET, which ranks the observed histogram alongside the null histograms to determine how extreme the observed histogram is when compared against the set of null histograms...
 * Because 25 pairs of species and noise event classifications are tested, the Holm-Bonferroni method is used to redefine the significance thresholds to account for the large number of significance tests.

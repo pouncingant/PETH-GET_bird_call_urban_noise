@@ -1,3 +1,5 @@
+[English](README.md) | 日本語
+
 # PETH-GET オーディオ事象相関検定
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pouncingant/PETH-GET_bird_call_urban_noise/blob/main/urban_bird_noise_peth_get.ipynb)
 

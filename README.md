@@ -1,3 +1,5 @@
+English | [日本語](README.ja.md)
+
 # PETH-GET Audio Event Correlation Testing
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pouncingant/PETH-GET_bird_call_urban_noise/blob/main/urban_bird_noise_peth_get.ipynb)
 

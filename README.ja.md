@@ -33,12 +33,11 @@ Global p-value for Erithacus rubecula_European Robin - Car: 0.1628
 
 ## 制限
 * 本プロジェクトではシミュレーションが録音ファイルの交換性を前提としているが、所在地、環境、天気、曜日等の因子が野鳥の鳴き声と人為的騒音の発生パターンを影響する可能性があり、前提が現実的ではないかもしれない。騒音事象と鳴き声事象の総数で加重をつけることである程度この懸念を部分的に緩和できたかもしれまないが、上記のような因子を特定し、因子が異ならない録音ファイルの間のみ交換を行うことでさらに緩和することが可能と思われる。
-* ヒストグラムのビンサイズはBirdNET２.４の３秒ウィンドウに合わせらてたが、BirdNET3.0を使用することで時間軸の分解能を高められる。しかし、これはビンレベルでの順位つけの引き分けを増やすものとし、引き分けが無作為で解決される [Add that this creates p-value noise (in EN too)] 
-* A 3-second window for bin sizes was used, motivated by BirdNET 2.4's 3-second window. BirdNET 3 would allow for higher temporal resolution; however, this will increase the number of ties, which are broken using a random jitter. This could be resolved by using the increased resolution to create a "during" bin with coarser bins thereafter.
-* Initially there was a large proportion of redwing detections, but inspection of the dataset revealed the data was taken during months when redwings are not expected to be present. This was resolved by adding week-of-year information into the BirdNET model, after which redwing detections no longer ranked in the top 10 species. Although this issue was fixed, it demonstrates how the quality of the results is highly dependent upon correct configuration of the models, that scrutiny of the data, and application of knowledge of species behavior are both crucial components of this kind of analysis.
-* There are instances where BirdNET misclassified a car alarm with a blackbird call. This kind of error will cause systematic spurious correlation between biophony and anthrophony and is another strong argument for checking your raw data. 
+* ヒストグラムのビンサイズはBirdNET２.４の３秒ウィンドウに合わせらてたが、BirdNET3.0を使用することで時間軸の分解能を高められる。しかし、これはビンレベルでの順位つけの引き分けを増やすものとし、引き分けが無作為で解決されて、p値のノイズの原因となります。
+* 初回分析を行ったところ、ワキアカツグミ（Turdus iliacus; redwing）の検知が多かったが、データを見たところ検知が生じた日付はワキアカツグミが渡来しない時期だったことが判明された。これを解決するために週（Week-of-year）情報をBirdNETへ入力し、ワキアカツグミの検知はその後上位10種に現れなくなった。これで問題が解決されたが、結果がモデルの適切な設定に強く依存することを示され、このような分析ではデータの精査と種の行動・特徴の知識が必要不可欠。
+* BirdNETが車のアラームにをクロウタドリとして誤検知した例もあった。このようなエラーは自然と自然音と人為的騒音の間に相関を見せかけてしまい、このような現象からも生データを確認することが必要と言える。
 
-## Execution
-* You can execute the code on colab using the button at the top of the README
-* It is recommended that you generate an authentication token on Zenodo and register it in the colab secrets to ensure smooth downloading of the BirdNET model.
-* Note that the first run installs R and the GET packages, which takes 10s of minutes. 
+## 実行
+* 本READMEの上部にあるボタンをクリックすることでColabで実行することができる
+* 円滑なBirdNETモデルのダウンロードのためにZenodoで認証トーケンを生成し、Colabの秘密タブに登録することを推奨する。
+* 第一回の実行ではRとGETのパッケージ等のインストールのため数十分がかかる。（データセットの処理も数十分がかかることもある）
